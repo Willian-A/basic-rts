@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cvuju71jyjq4s"]
+
+[ext_resource type="Script" uid="uid://bb6u3sggk54c1" path="res://scenes/entities/FOB/fob.gd" id="1_2sn7w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ip28"]
+albedo_color = Color(0.43396634, 0.79576415, 0.27100858, 1)
+
+[node name="FOB" type="CSGBox3D" unique_id=1107525395 groups=["fob"]]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+material = SubResource("StandardMaterial3D_0ip28")
+script = ExtResource("1_2sn7w")
