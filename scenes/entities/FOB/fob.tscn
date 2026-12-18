@@ -2,10 +2,19 @@
 
 [ext_resource type="Script" uid="uid://bb6u3sggk54c1" path="res://scenes/entities/FOB/fob.gd" id="1_2sn7w"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ip28"]
-albedo_color = Color(0.43396634, 0.79576415, 0.27100858, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sol3u"]
+albedo_color = Color(0.41469562, 0.67504674, 1.92523e-07, 1)
 
-[node name="FOB" type="CSGBox3D" unique_id=1107525395 groups=["fob"]]
+[sub_resource type="BoxShape3D" id="BoxShape3D_sol3u"]
+size = Vector3(2, 2, 2)
+
+[node name="FOB" type="StaticBody3D" unique_id=789050603 groups=["fob"]]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
-material = SubResource("StandardMaterial3D_0ip28")
 script = ExtResource("1_2sn7w")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=276973780]
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_sol3u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1316983946]
+shape = SubResource("BoxShape3D_sol3u")

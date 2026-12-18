@@ -1,4 +1,4 @@
-class_name World extends Node3D
+class_name GameWorld extends Node3D
 
 var fobs: Dictionary = {}
 
@@ -15,3 +15,9 @@ func _troops_arrived(target_id: int, qty: int, owner_id: int) -> void:
 
 func _add_fob(fob: Fob) -> void:
 	fobs[fob.get_instance_id()] = fob
+
+func get_fob(fob_id: int) -> Fob:
+	if fob_id <= 0:
+		return null
+
+	return fobs.get(fob_id)

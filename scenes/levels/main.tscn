@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://cfu5lpxo8ahxe" path="res://scenes/entities/MainBase/main_base.tscn" id="2_u81e1"]
 [ext_resource type="PackedScene" uid="uid://cvuju71jyjq4s" path="res://scenes/entities/FOB/fob.tscn" id="3_b6bv0"]
 [ext_resource type="PackedScene" uid="uid://despnpclnfun5" path="res://scenes/entities/Soldier/soldier.tscn" id="4_ubwgw"]
+[ext_resource type="Script" uid="uid://d0mkrmlyava6h" path="res://scripts/camera_controls.gd" id="5_u81e1"]
+[ext_resource type="Script" uid="uid://c8qffwwyn6r00" path="res://scenes/levels/player_controls.gd" id="6_b6bv0"]
+[ext_resource type="PackedScene" uid="uid://c6nl57geqmbe1" path="res://scenes/components/PlayerSelection/player_selection_component.tscn" id="7_ubwgw"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_sol3u"]
 
@@ -16,7 +19,7 @@ sdfgi_use_occlusion = true
 sdfgi_read_sky_light = false
 adjustment_enabled = true
 
-[node name="World" type="Node3D" unique_id=1590192144]
+[node name="GameWorld" type="Node3D" unique_id=1590192144]
 script = ExtResource("1_j4d2a")
 
 [node name="ground" type="StaticBody3D" parent="." unique_id=646925088]
@@ -34,18 +37,28 @@ transform = Transform3D(0.93969274, -0.24184474, 0.24184474, 0, 0.70710677, 0.70
 light_energy = 1.2
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1228973060]
+[node name="MainBase" parent="." unique_id=1668428872 instance=ExtResource("2_u81e1")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3.2111692, 1.5, -4.1505723)
+
+[node name="FOB" parent="." unique_id=1107525395 instance=ExtResource("3_b6bv0")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 3.6070857, 1.5, 6.619519)
+
+[node name="FOB2" parent="." unique_id=789050603 instance=ExtResource("3_b6bv0")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 9.217295, 1.5, -7.595847)
+
+[node name="Soldier" parent="." unique_id=851774192 instance=ExtResource("4_ubwgw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=776631403]
+script = ExtResource("5_u81e1")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1228973060]
 transform = Transform3D(0.7071068, 0.5, -0.5, 0, 0.7071068, 0.70710677, 0.7071068, -0.5, 0.5, -15.719861, 25, 17.168549)
 environment = SubResource("Environment_0ip28")
 projection = 1
 size = 10.0
 far = 100.0
+script = ExtResource("6_b6bv0")
 
-[node name="MainBase" parent="." unique_id=1668428872 instance=ExtResource("2_u81e1")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3.2111692, 0.5, -4.1505723)
-
-[node name="FOB" parent="." unique_id=1107525395 instance=ExtResource("3_b6bv0")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 3.6070857, 0.5, 6.619519)
-
-[node name="Soldier" parent="." unique_id=851774192 instance=ExtResource("4_ubwgw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24999988, 0)
+[node name="PlayerSelectionComponent" parent="." unique_id=59047298 node_paths=PackedStringArray("world") instance=ExtResource("7_ubwgw")]
+world = NodePath("..")

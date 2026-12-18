@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c6nl57geqmbe1"]
+
+[ext_resource type="Script" uid="uid://b7l74ugeckwqw" path="res://scenes/components/PlayerSelection/player_selection_component.gd" id="1_rerpe"]
+
+[node name="PlayerSelectionComponent" type="Node" unique_id=59047298]
+script = ExtResource("1_rerpe")

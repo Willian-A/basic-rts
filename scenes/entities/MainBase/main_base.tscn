@@ -1,8 +1,17 @@
 [gd_scene format=3 uid="uid://cfu5lpxo8ahxe"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sol3u"]
-albedo_color = Color(0.53098404, 0.69634, 0.9492933, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_luibu"]
+albedo_color = Color(0.41733715, 0.6214998, 1, 1)
 
-[node name="MainBase" type="CSGBox3D" unique_id=1668428872]
+[sub_resource type="BoxShape3D" id="BoxShape3D_sol3u"]
+size = Vector3(2, 2, 2)
+
+[node name="MainBase" type="StaticBody3D" unique_id=935461096]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
-material = SubResource("StandardMaterial3D_sol3u")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=518392010]
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_luibu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=327390909]
+shape = SubResource("BoxShape3D_sol3u")
